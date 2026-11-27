@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Avaliação de apendicite · PPG em Cirurgia</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>
+        <div><strong>PPG em Cirurgia</strong><span>UFRGS</span></div>
+      </div>
+      <span class="topbar-caption">Protótipo de pesquisa</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Avaliação de apendicite</h1>
+      <p>Estime a probabilidade de apendicite em um caso simulado com o modelo treinado na planilha do projeto.</p>
+    </section>
+
+    <aside class="notice" aria-label="Finalidade e limites">
+      <span class="info-icon" aria-hidden="true">i</span>
+      <div><strong>Protótipo de pesquisa · use casos fictícios</strong>
+      <p>O modelo foi avaliado em registros históricos. O uso assistencial depende de validação clínica.</p></div>
+    </aside>
+
+    <nav class="methods" aria-label="Método de avaliação">
+      <button type="button" id="learned-tab" aria-pressed="true">Aprendizado de máquina</button>
+      <button type="button" id="model-tab" aria-pressed="false">Modelo histórico</button>
+      <button type="button" id="alvarado-tab" aria-pressed="false">Escore de Alvarado</button>
+    </nav>
+
+    <div class="workbench">
+      <section class="card entry" aria-labelledby="case-title">
+        <div class="card-head">
+          <div>
+            <h2 id="case-title">Dados do caso</h2>
+            <p id="entry-description">Use os achados da primeira consulta simulada.</p>
+          </div>
+          <button type="button" class="demo-button" id="example">Carregar caso fictício</button>
+        </div>
+        <form id="case-form" autocomplete="off" novalidate></form>
+        <div class="card-foot">
+          <p id="entry-progress"><span id="answered-count">0 de 6</span> campos preenchidos</p>
+          <div class="case-actions">
+            <button type="button" class="clear-button" id="clear" disabled>Limpar</button>
+            <button type="submit" form="case-form" class="estimate-button" id="estimate" disabled>Calcular probabilidade</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card output" aria-labelledby="result-title">
+        <div class="card-head output-head">
+          <div>
+            <h2 id="result-title" tabindex="-1">Probabilidade estimada</h2>
+            <p id="result-description">Regressão logística</p>
+          </div>
+        </div>
+        <div id="result"></div>
+        <span class="sr-only" aria-live="polite" id="announcement"></span>
+      </section>
+    </div>
+
+    <details class="references" id="references">
+      <summary>Métodos, fontes e limitações</summary>
+      <div class="references-body">
+        <h3>Modelo treinado na planilha</h3>
+        <p>A regressão logística L2 foi treinada em 253 registros de 2015 a 2017 e avaliada em 178 registros de 2018, da aba <cite>Form Responses 1</cite>. A AUC no teste temporal foi 0,793 (IC 95% de 0,723 a 0,858). O desfecho foi o registro de apendicite na base.</p>
+        <p>O cálculo usa idade, sexo registrado, dias com sintomas, migração da dor, Blumberg e leucócitos do primeiro hemograma. A interface aceita as faixas observadas na base e aplica as mesmas transformações e os mesmos coeficientes do modelo em Python.</p>
+        <h3>Proteínas em estudo</h3>
+        <p>A aba <cite>Teste 126 casos</cite> registra concentrações de granzimas A e B, elafina, procalcitonina, orosomucoide, S100A12 e LRG1, com medições que variam por marcador. Para usar presença ou ausência no cálculo, será preciso definir esse critério para cada medida e treinar e avaliar um modelo com esses dados.</p>
+        <p class="source-links"><a href="https://pubmed.ncbi.nlm.nih.gov/38191193/" target="_blank" rel="noopener noreferrer">Avaliação de modelos clínicos</a><a href="https://www.bmj.com/content/385/bmj-2023-078378" target="_blank" rel="noopener noreferrer">TRIPOD+AI</a></p>
+        <h3>Modelo probabilístico do projeto</h3>
+        <p>Baseado em <cite>Apendicite, método probabilístico e marcadores: uma nova proposta</cite> (2016, slides 34 e 49–53) e em <cite>Appendix Valida Real Deal.xlsx</cite> (abas “LR numbers” e “Form Responses 1”). A planilha usa 34% como probabilidade pré-teste fixa, com base na série histórica de 126 casos apresentada no projeto.</p>
+        <p>As chances pré-teste (p ÷ (1 − p)) são multiplicadas pelas seis razões de verossimilhança (LR). A probabilidade pós-teste resulta de chances pós-teste ÷ (1 + chances pós-teste). A multiplicação pressupõe independência condicional dos achados.</p>
+        <p>O protótipo usa os parâmetros da aba “LR numbers”. Alguns valores de idade e leucócitos usados nas linhas históricas divergem dessa aba. A tabela não define uma LR para exatamente 3.570 leucócitos/mm³ e o cálculo é bloqueado nesse caso. Os limites de 31% e 90% são referências históricas do modelo clínico, aplicadas antes do arredondamento.</p>
+        <h3>Escore de Alvarado</h3>
+        <p>A planilha registra o total de Alvarado na aba “Teste 126 casos”. Aqui, o escore de 0 a 10 é reconstituído a partir de oito critérios individuais para fins de comparação. Cortes usados no formulário: temperatura oral ≥ 37,3 °C, leucócitos ≥ 10.000/mm³ e neutrófilos ≥ 75%.</p>
+        <p class="source-links"><a href="https://pubmed.ncbi.nlm.nih.gov/3963537/" target="_blank" rel="noopener noreferrer">Alvarado, 1986</a><a href="https://publicshare.albertahealthservices.ca/teams/policydocuments/1/klink-ckv-appendicitis-adult-emergency-department.pdf" target="_blank" rel="noopener noreferrer">Alberta Health Services, tabela 1</a><a href="https://pubmed.ncbi.nlm.nih.gov/41604201/" target="_blank" rel="noopener noreferrer">Diretriz WSES, edição 2025</a></p>
+      </div>
+    </details>
+
+    <footer>Os dados do caso ficam nesta página e são descartados ao recarregá-la.</footer>
+  </main>
+  <noscript>Ative o JavaScript para usar o protótipo.</noscript>
+</body>
+</html>
