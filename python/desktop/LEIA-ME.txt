@@ -1,0 +1,55 @@
+﻿ANÁLISE DE APENDICITE
+Aplicativo desktop do projeto de pesquisa
+
+ABRIR NO WINDOWS
+
+1. Extraia todos os arquivos do ZIP para uma pasta em que você possa gravar.
+2. Abra Iniciar_Apendicite.bat. Ele procura um CPython instalado entre as
+   versões 3.11 e 3.15, de 64 bits x64, com Tcl/Tk.
+3. Na primeira execução, o iniciador prepara um ambiente virtual na pasta
+   extraída e baixa as dependências pela internet. Para Python 3.15, usa as
+   versões listadas em requirements-py315.txt. As análises rodam localmente.
+4. Clique em Selecionar planilha e escolha o seu arquivo .xlsx ou .xlsm.
+5. Escolha como trabalhar com os dados:
+   - Analisar no Python treina os modelos novamente com Form Responses 1
+     e gera as curvas ROC e de calibração.
+   - Importar resultados do Excel lê a aba ML_Resultados da cópia salva
+     depois de executar AnalisarApendicite no Excel. Exibe a auditoria e
+     as métricas da macro e disponibiliza os coeficientes para exportação.
+6. Use Exportar resultados para salvar o ZIP no local escolhido.
+
+O exportador inclui métricas para abrir no Excel, auditoria agregada em JSON
+e os coeficientes da regressão logística. A análise no Python também exporta
+o gráfico em PNG. O app abre os arquivos em modo somente leitura. Na análise
+no Python, usa os prontuários em memória para verificar duplicidade.
+
+ANÁLISE REPRODUZIDA
+
+O aplicativo usa a aba Form Responses 1 e o campo Desfecho Sim/Não. Mantém
+os períodos da análise original. Usa 2015 a 2017 para treinar os modelos e
+2018 para testá-los. A aba Sheet1, quando presente, serve à auditoria de
+prontuários compartilhados. O programa roda regressão logística L2, Random
+Forest e uma referência constante baseada na proporção positiva do treino.
+
+Com a planilha original, o resultado esperado é de 253 registros no treino
+e 178 no teste. No relatório de referência, a regressão logística tem AUC
+de 0,793 e o Random Forest de 0,784. As versões das bibliotecas de treino
+e avaliação constam no JSON exportado. O limiar de 50% é usado apenas na
+comparação dos modelos.
+
+O aplicativo é destinado à reprodução de pesquisa retrospectiva. A aplicação
+assistencial depende da confirmação dos desfechos e de validação externa.
+
+SE O INICIADOR NÃO ENCONTRAR O PYTHON
+
+Abra o Prompt de Comando e confira a versão e o caminho do Python:
+
+    python --version
+    py -0p
+
+Você pode abrir o iniciador passando o caminho completo de um Python
+compatível. Execute na pasta extraída e ajuste o caminho ao seu computador:
+
+    Iniciar_Apendicite.bat "C:\caminho\do\Python\python.exe"
+
+Em Linux ou macOS, execute iniciar.py com um CPython compatível e Tcl/Tk.

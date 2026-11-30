@@ -4,6 +4,17 @@ Protótipo de pesquisa do projeto do PPG em Cirurgia. O cálculo usa JavaScript
 no navegador e reproduz a regressão logística L2 ajustada em Python.
 Use casos fictícios nesta versão. A avaliação foi interna, com separação temporal.
 
+## Código-fonte
+
+| Componente | Onde encontrar |
+| --- | --- |
+| Treinamento e avaliação em Python | [python/analise](python/analise/) |
+| Aplicativo desktop em Python | [python/desktop](python/desktop/) |
+| Macro de análise em VBA para Excel | [excel](excel/) |
+
+Para reproduzir a análise, use uma cópia autorizada da planilha no seu
+computador. Os scripts geram os resultados na pasta escolhida durante a execução.
+
 ## GitHub Pages
 
 No repositório escolhido para o projeto, coloque os arquivos do ZIP na raiz
