@@ -36,7 +36,7 @@ const modes = {
   },
   model: {
     description: 'Use os achados da primeira consulta simulada.',
-    resultTitle: 'Resultado do Appendix',
+    resultTitle: 'Resultado do modelo',
     resultDescription: 'Comparação pré e pós-teste',
     groups: clinicalGroups,
     calculate: appendixModel,
@@ -83,7 +83,7 @@ const percent = value => {
   if (value < 1 && value > 0.9999) return '> 99,99%';
   return probabilityFormatter.format(value);
 };
-let active = 'model';
+let active = 'learned';
 let values = {};
 let calculated = false;
 
