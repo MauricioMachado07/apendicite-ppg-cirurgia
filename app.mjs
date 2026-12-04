@@ -28,7 +28,7 @@ const clinicalGroups = [
 const modes = {
   learned: {
     description: 'Preencha os achados da primeira consulta simulada.',
-    resultTitle: 'Probabilidade estimada',
+    resultTitle: 'Estimativa do modelo',
     resultDescription: 'Regressão logística treinada na planilha',
     groups: clinicalGroups,
     calculate: learnedModel,
@@ -36,7 +36,7 @@ const modes = {
   },
   model: {
     description: 'Use os achados da primeira consulta simulada.',
-    resultTitle: 'Resultado do modelo',
+    resultTitle: 'Resultado do Appendix',
     resultDescription: 'Comparação pré e pós-teste',
     groups: clinicalGroups,
     calculate: appendixModel,
@@ -83,7 +83,7 @@ const percent = value => {
   if (value < 1 && value > 0.9999) return '> 99,99%';
   return probabilityFormatter.format(value);
 };
-let active = 'learned';
+let active = 'model';
 let values = {};
 let calculated = false;
 
@@ -178,7 +178,7 @@ function renderLearnedProbability(output, _invalidLab, complete) {
     : 'Preencha os seis campos do caso simulado.';
   return `
     <div class="metric main-metric learned-metric">
-      <span class="caption">Probabilidade de apendicite</span>
+      <span class="caption">Estimativa da classe positiva</span>
       <strong>${output ? percent(output.probability) : '—'}</strong>
       <small>Estimativa do modelo para o caso simulado</small>
     </div>

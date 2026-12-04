@@ -1,17 +1,41 @@
 import { modelKeys, validInput } from './model.mjs';
 
-// Pesos da regressão logística L2 exportados pelo treinamento em Python (2015–2017).
-const intercept = 0.42249280637906306;
+// Pesos da regressão logística L2 exportados pelo treinamento em Python (2015–2018).
+const intercept = 0.2837341551556914;
 const terms = {
-  age: [29.782608695652176, 13.982066927541457, 0.06389552652333197],
-  sex: [0.3715415019762846, 0.4832167363466336, 0.8827057270263294],
-  migration: [0.4505928853754941, 0.49755294896571567, 0.5139345429826321],
-  blumberg: [0.4980237154150198, 0.49999609428398545, 0.5720386171045116],
-  duration: [0.9429787282273484, 0.7606513317366117, -0.2881395716398961],
-  wbc: [9.375939510907987, 0.40308820370236903, 0.5471162898321404],
+  "age": [
+    31.754060324825986,
+    15.802723075457887,
+    -0.0828846701619658
+  ],
+  "sex": [
+    0.38979118329466356,
+    0.48770279548143824,
+    0.32289048561186817
+  ],
+  "migration": [
+    0.4245939675174014,
+    0.4942812258878879,
+    0.2720846418492351
+  ],
+  "blumberg": [
+    0.5011600928074246,
+    0.49999865418286693,
+    0.3477429640505774
+  ],
+  "duration": [
+    0.9470836810164726,
+    0.7772351732635547,
+    -0.1527633703925395
+  ],
+  "wbc": [
+    9.385686148919467,
+    0.4261336865637421,
+    0.22027726407693307
+  ]
 };
 
-// Intervalos observados na união do treino e do teste temporal.
+// Intervalos observados na base de treino final.
 export const observedRanges = Object.freeze({
   age: Object.freeze([4, 91]),
   duration: Object.freeze([1, 120]),

@@ -1,0 +1,8 @@
+{
+  "modelo": "Regressão logística L2",
+  "registros": 431,
+  "periodo": "2015–2018",
+  "ajustes": {
+    "logisticregression__C": 0.01
+  }
+}
