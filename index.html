@@ -102,6 +102,42 @@
       </div>
     </details>
 
+    <details class="references" id="validacao-gridsearch">
+      <summary>GridSearchCV e teste temporal dos cinco modelos</summary>
+      <div class="references-body">
+        <p>A busca avaliou 185 configurações em 253 registros de 2015 a 2017. O <code>StratifiedGroupKFold</code> usou cinco folds, com os registros do mesmo prontuário no mesmo grupo. O <code>GridSearchCV</code> selecionou cada configuração pela AUC-ROC média desses folds. Os 178 registros de 2018 ficaram reservados para o teste temporal desta rodada.</p>
+        <p>No Random Forest, foram testadas 108 combinações de número de árvores, profundidade máxima, mínimo de amostras por folha e por divisão, e os critérios Gini e entropia. As grades dos outros modelos usaram parâmetros próprios de cada algoritmo.</p>
+        <p>As métricas de classificação usam limiar de 0,50. A AUC-ROC e o Brier Score usam as probabilidades. A AUC média dos folds serviu à seleção dos hiperparâmetros.</p>
+        <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Resultados da validação temporal de 2018">
+          <table class="factor-table">
+            <caption>Resultados da validação temporal de 2018</caption>
+            <thead><tr><th scope="col">Modelo</th><th scope="col">Configurações</th><th scope="col">AUC média nos folds</th><th scope="col">Acurácia</th><th scope="col">Precisão</th><th scope="col">Sensibilidade</th><th scope="col">Especificidade</th><th scope="col">F1</th><th scope="col">AUC-ROC</th><th scope="col">Brier Score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Regressão logística</th><td>5</td><td>0,8508</td><td>0,7360</td><td>0,7063</td><td>0,8990</td><td>0,5316</td><td>0,7911</td><td>0,8050</td><td>0,1950</td></tr>
+              <tr><th scope="row">Rede neural (MLP)</th><td>24</td><td>0,8499</td><td>0,7303</td><td>0,7008</td><td>0,8990</td><td>0,5190</td><td>0,7876</td><td>0,8059</td><td>0,2019</td></tr>
+              <tr><th scope="row">CatBoost</th><td>24</td><td>0,8485</td><td>0,7191</td><td>0,7168</td><td>0,8182</td><td>0,5949</td><td>0,7642</td><td>0,7847</td><td>0,1884</td></tr>
+              <tr><th scope="row">XGBoost</th><td>24</td><td>0,8400</td><td>0,6966</td><td>0,7143</td><td>0,7576</td><td>0,6203</td><td>0,7353</td><td>0,7639</td><td>0,1969</td></tr>
+              <tr><th scope="row">Random Forest</th><td>108</td><td>0,8526</td><td>0,7416</td><td>0,7304</td><td>0,8485</td><td>0,6076</td><td>0,7850</td><td>0,7984</td><td>0,1881</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Contagens das matrizes de confusão de 2018">
+          <table class="factor-table">
+            <caption>Contagens das matrizes de confusão de 2018</caption>
+            <thead><tr><th scope="col">Modelo</th><th scope="col">Verdadeiros negativos</th><th scope="col">Falsos positivos</th><th scope="col">Falsos negativos</th><th scope="col">Verdadeiros positivos</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Regressão logística</th><td>42</td><td>37</td><td>10</td><td>89</td></tr>
+              <tr><th scope="row">Rede neural (MLP)</th><td>41</td><td>38</td><td>10</td><td>89</td></tr>
+              <tr><th scope="row">CatBoost</th><td>47</td><td>32</td><td>18</td><td>81</td></tr>
+              <tr><th scope="row">XGBoost</th><td>49</td><td>30</td><td>24</td><td>75</td></tr>
+              <tr><th scope="row">Random Forest</th><td>48</td><td>31</td><td>15</td><td>84</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-links"><a href="./python/analise/validacao_2015_2018/Appendix_GridSearch_5_Modelos.ipynb" download>Baixar notebook de reprodução</a></p>
+      </div>
+    </details>
+
     <footer>Os dados do caso ficam nesta página e são descartados ao recarregá-la.</footer>
   </main>
   <noscript>Ative o JavaScript para usar o protótipo.</noscript>

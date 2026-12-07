@@ -15,6 +15,12 @@ Use casos fictícios nesta versão. A avaliação foi interna, com separação t
 Para reproduzir a análise, use uma cópia autorizada da planilha no seu
 computador. Os scripts geram os resultados na pasta escolhida durante a execução.
 
+## Validação temporal dos cinco modelos
+
+A rodada com GridSearchCV usa cinco folds estratificados e agrupados por prontuário nos 253 registros de 2015–2017. Na seção **GridSearchCV e teste temporal dos cinco modelos**, o app apresenta as sete métricas e as matrizes para os 178 registros de 2018, com limiar de 0,50 para as classificações.
+
+[Notebook de reprodução](python/analise/validacao_2015_2018/Appendix_GridSearch_5_Modelos.ipynb)
+
 ## GitHub Pages
 
 No repositório escolhido para o projeto, coloque os arquivos do ZIP na raiz
