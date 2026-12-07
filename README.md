@@ -1,7 +1,8 @@
 # Calculadora de apendicite
 
 Protótipo de pesquisa do projeto do PPG em Cirurgia. O cálculo usa JavaScript
-no navegador e reproduz a regressão logística L2 ajustada em Python.
+no navegador e inclui a regressão logística L2 e o CatBoost experimental,
+ajustados em Python.
 Use casos fictícios nesta versão. A avaliação foi interna, com separação temporal.
 
 ## Código-fonte

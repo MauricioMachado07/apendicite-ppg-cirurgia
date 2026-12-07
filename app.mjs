@@ -1,7 +1,8 @@
 import {
   appendixModel, alvaradoScore, validInput, historicalCutoffs, prior
 } from './model.mjs';
-import { learnedModel, observedRanges, validLearnedInput } from './learned-model.mjs';
+import { learnedModel, observedRanges } from './learned-model.mjs';
+import { catboostModel, ranges as catboostRanges, threshold as catboostThreshold } from './catboost-model.mjs';
 
 const fields = {
   age: { label: 'Idade (anos)', type: 'number', min: 1, max: 120, placeholder: 'Ex.: 28', error: 'Informe a idade em anos inteiros, de 1 a 120.' },
@@ -31,7 +32,19 @@ const modes = {
     resultTitle: 'Estimativa do modelo',
     resultDescription: 'Regressão logística treinada na planilha',
     groups: clinicalGroups,
+    ranges: observedRanges,
+    calculateOnSubmit: true,
     calculate: learnedModel,
+    render: renderLearnedProbability
+  },
+  catboost: {
+    description: 'Preencha os achados da primeira consulta simulada.',
+    resultTitle: 'Estimativa do CatBoost',
+    resultDescription: 'Modelo experimental em avaliação',
+    groups: clinicalGroups,
+    ranges: catboostRanges,
+    calculateOnSubmit: true,
+    calculate: catboostModel,
     render: renderLearnedProbability
   },
   model: {
@@ -89,8 +102,7 @@ let calculated = false;
 
 function fieldMarkup(key) {
   const field = fields[key];
-  const [min, max] = active === 'learned' && observedRanges[key]
-    ? observedRanges[key] : [field.min, field.max];
+  const [min, max] = modes[active].ranges?.[key] ?? [field.min, field.max];
   const control = field.type === 'number'
     ? `<input id="${key}" type="number" min="${min}" ${max === undefined ? '' : `max="${max}"`} step="${field.step ?? 1}" inputmode="${field.step ? 'decimal' : 'numeric'}" placeholder="${field.placeholder}" autocomplete="off" required aria-describedby="${key}-hint ${key}-error">`
     : `<select id="${key}" required aria-describedby="${key}-hint ${key}-error"><option value="">Selecione</option>${(field.options ?? yesNo).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select>`;
@@ -104,7 +116,7 @@ function renderForm() {
   document.querySelector('#entry-description').textContent = mode.description;
   resultTitle.textContent = mode.resultTitle;
   document.querySelector('#result-description').textContent = mode.resultDescription;
-  estimateButton.hidden = active !== 'learned';
+  estimateButton.hidden = !mode.calculateOnSubmit;
   for (const key of Object.keys(modes)) {
     document.querySelector(`#${key}-tab`).setAttribute('aria-pressed', key === active);
   }
@@ -125,9 +137,12 @@ function getIssue(control, parsed) {
   if (control.validity.badInput || (control.value !== '' && !validInput(key, parsed))) {
     return fields[key].error;
   }
-  if (active === 'learned' && control.value !== '' && !validLearnedInput(key, parsed)) {
-    const [min, max] = observedRanges[key];
-    return `Informe um valor de ${numberFormatter.format(min)} a ${numberFormatter.format(max)}, intervalo observado na base.`;
+  const range = modes[active].ranges?.[key];
+  if (range && control.value !== '') {
+    const [min, max] = range;
+    if (parsed < min || parsed > max) {
+      return `Informe um valor de ${numberFormatter.format(min)} a ${numberFormatter.format(max)}, intervalo observado no treino.`;
+    }
   }
   return '';
 }
@@ -154,8 +169,8 @@ function refresh() {
   const total = controls.length;
   document.querySelector('#answered-count').textContent = `${valid} de ${total}`;
   clearButton.disabled = !Object.values(values).some(Boolean) && !form.querySelector('[aria-invalid="true"]');
-  estimateButton.disabled = active !== 'learned' || valid !== total;
-  const output = active !== 'learned' || calculated ? mode.calculate(inputs) : null;
+  estimateButton.disabled = !mode.calculateOnSubmit || valid !== total;
+  const output = !mode.calculateOnSubmit || calculated ? mode.calculate(inputs) : null;
   const invalidLab = active === 'model' && form.elements.namedItem('wbc').valueAsNumber === 3570;
   resultPanel.innerHTML = mode.render(output, invalidLab, valid === total);
   const message = output
@@ -187,6 +202,9 @@ function renderLearnedProbability(output, _invalidLab, complete) {
         <span style="width:${output.probability * 100}%"></span>
       </div>
       <div class="learned-axis" aria-hidden="true"><span>0%</span><span>100%</span></div>
+      ${typeof output.positive === 'boolean' ? `
+        <p class="standby">Classificação experimental: <strong>${output.positive ? 'positiva' : 'negativa'}</strong> · Corte do estudo: ${percent(catboostThreshold)}</p>
+      ` : ''}
     ` : `<p class="standby">${waiting}</p>`}`;
 }
 
@@ -230,7 +248,7 @@ function renderScore(output) {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (active !== 'learned' || estimateButton.disabled) return;
+  if (!modes[active].calculateOnSubmit || estimateButton.disabled) return;
   calculated = true;
   refresh();
   resultTitle.focus({ preventScroll: true });
@@ -244,6 +262,7 @@ form.addEventListener('input', event => {
 for (const key of Object.keys(modes)) {
   document.querySelector(`#${key}-tab`).addEventListener('click', () => {
     if (active === key) return;
+    if (active === 'catboost' || key === 'catboost') calculated = false;
     active = key;
     renderForm();
   });

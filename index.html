@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
   <title>Appendix · PPG em Cirurgia</title>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?v=catboost-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -34,6 +34,7 @@
 
     <nav class="methods" aria-label="Método de avaliação">
       <button type="button" id="learned-tab" aria-pressed="false">Regressão logística</button>
+      <button type="button" id="catboost-tab" aria-pressed="false">CatBoost (experimental)</button>
       <button type="button" id="model-tab" aria-pressed="true">Escore Appendix</button>
       <button type="button" id="alvarado-tab" aria-pressed="false">Alvarado (comparador)</button>
     </nav>
