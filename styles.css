@@ -121,16 +121,9 @@ h3 { font-size: 0.9rem; line-height: 1.4; font-weight: 730; }
 .plot {
   position: relative; overflow: hidden; display: grid; grid-template-rows: 12px 12px; gap: 6px;
   padding: 6px 0; margin-top: 9px; border-radius: 4px;
-  background: linear-gradient(to right, transparent calc(31% - 1px), #d6dee6 calc(31% - 1px), #d6dee6 31%, transparent 31%, transparent calc(90% - 1px), #d6dee6 calc(90% - 1px), #d6dee6 90%, transparent 90%);
 }
 .bar { border-radius: 3px; background: #829ab0; }
 .bar.post { background: #0d837c; }
-.axis { position: relative; height: 19px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.axis span { position: absolute; transform: translateX(-50%); }
-.axis span:first-child { left: 0; transform: none; }
-.axis span:last-child { right: 0; transform: none; }
-.subtle { color: var(--muted); font-size: 0.845rem; }
-.band { color: #284958; font-weight: 650; }
 .standby { margin-top: 16px; padding: 12px 13px; border-radius: 8px; background: #f5f8fa; color: #425b70; font-size: 0.875rem; line-height: 1.45; }
 .factor-table { width: 100%; border-collapse: collapse; margin-top: 12px; text-align: left; font-size: 0.84rem; }
 .factor-table caption { text-align: left; color: #223b50; margin: 0 0 4px; font-size: 0.88rem; font-weight: 700; }
@@ -162,5 +155,4 @@ a { color: var(--teal-dark); }
   .card-foot { align-items: flex-start; flex-direction: column; gap: 8px; }
   .case-actions { width: 100%; }
   .estimate-button { flex: 1; }
-  .axis span:nth-child(3) { transform: translateX(-100%); }
 }

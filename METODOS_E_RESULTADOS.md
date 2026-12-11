@@ -78,4 +78,6 @@ As métricas de classificação usam limiar de 0,50. A AUC-ROC e o Brier Score u
 
 O app aplica o CatBoost ajustado nos 253 registros de 2015 a 2017, com 100 árvores, profundidade 2, taxa de aprendizado 0,03 e regularização L2 igual a 1. O JavaScript aplica o logaritmo natural a dias de sintomas e leucócitos, usa os mesmos seis preditores do treino e executa as árvores exportadas do CatBoost 1.2.10.
 
-O corte fixo de 0,3833142351399917 foi derivado nos folds de desenvolvimento para a meta de sensibilidade de 91%. O candidato foi escolhido após uma comparação exploratória em 2018. Nesse corte, o teste temporal teve 34 verdadeiros negativos, 45 falsos positivos, 6 falsos negativos e 93 verdadeiros positivos. A avaliação do corte em uma amostra independente está pendente.
+No app, o resultado do CatBoost é exibido como probabilidade estimada em porcentagem.
+
+Na análise exploratória, o corte fixo de 0,3833142351399917 foi derivado nos folds de desenvolvimento para a meta de sensibilidade de 91%. O candidato foi escolhido após uma comparação exploratória em 2018. Nesse corte, o teste temporal teve 34 verdadeiros negativos, 45 falsos positivos, 6 falsos negativos e 93 verdadeiros positivos. A avaliação do corte em uma amostra independente está pendente.

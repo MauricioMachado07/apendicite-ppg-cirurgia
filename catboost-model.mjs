@@ -24,5 +24,5 @@ export function catboostModel(inputs) {
     sum += leaves[leaf];
   }
   const probability = 1 / (1 + Math.exp(-(scale * sum + bias)));
-  return { probability, positive: probability >= threshold };
+  return { probability };
 }

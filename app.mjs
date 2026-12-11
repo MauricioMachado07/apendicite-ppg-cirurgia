@@ -1,8 +1,8 @@
 import {
-  appendixModel, alvaradoScore, validInput, historicalCutoffs, prior
+  appendixModel, alvaradoScore, validInput, prior
 } from './model.mjs';
 import { learnedModel, observedRanges } from './learned-model.mjs';
-import { catboostModel, ranges as catboostRanges, threshold as catboostThreshold } from './catboost-model.mjs';
+import { catboostModel, ranges as catboostRanges } from './catboost-model.mjs';
 
 const fields = {
   age: { label: 'Idade (anos)', type: 'number', min: 1, max: 120, placeholder: 'Ex.: 28', error: 'Informe a idade em anos inteiros, de 1 a 120.' },
@@ -176,7 +176,7 @@ function refresh() {
   const message = output
     ? active === 'alvarado'
       ? `Escore de Alvarado: ${output.total} de 10 pontos.`
-      : `Probabilidade estimada pelo modelo: ${percent(output.probability)}.`
+      : `Probabilidade estimada de apendicite: ${percent(output.probability)}.`
     : invalidLab ? 'Modelo sem probabilidade calculada para essa contagem de leucócitos.'
       : `${valid} de ${total} campos preenchidos.`;
   if (announcement.textContent !== message) announcement.textContent = message;
@@ -193,7 +193,7 @@ function renderLearnedProbability(output, _invalidLab, complete) {
     : 'Preencha os seis campos do caso simulado.';
   return `
     <div class="metric main-metric learned-metric">
-      <span class="caption">Estimativa da classe positiva</span>
+      <span class="caption">Probabilidade estimada de apendicite</span>
       <strong>${output ? percent(output.probability) : '—'}</strong>
       <small>Estimativa do modelo para o caso simulado</small>
     </div>
@@ -202,21 +202,16 @@ function renderLearnedProbability(output, _invalidLab, complete) {
         <span style="width:${output.probability * 100}%"></span>
       </div>
       <div class="learned-axis" aria-hidden="true"><span>0%</span><span>100%</span></div>
-      ${typeof output.positive === 'boolean' ? `
-        <p class="standby">Classificação experimental: <strong>${output.positive ? 'positiva' : 'negativa'}</strong> · Corte do estudo: ${percent(catboostThreshold)}</p>
-      ` : ''}
     ` : `<p class="standby">${waiting}</p>`}`;
 }
 
 function renderProbability(output, invalidLab) {
-  const axis = [0, ...historicalCutoffs, 1].map(value =>
-    `<span style="left:${value === 1 ? 'auto' : `${value * 100}%`}">${percent(value)}</span>`).join('');
   const waiting = invalidLab ? 'Estimativa indisponível para a contagem informada.'
     : 'Preencha os seis campos para calcular a estimativa.';
   return `
     <div class="metrics">
       <div class="metric"><span class="caption">Pré-teste</span><strong>${percent(prior)}</strong><small>Base histórica fixa</small></div>
-      <div class="metric main-metric"><span class="caption">Pós-teste</span><strong>${output ? percent(output.probability) : '—'}</strong><small>Estimativa do modelo</small></div>
+      <div class="metric main-metric"><span class="caption">Probabilidade estimada de apendicite</span><strong>${output ? percent(output.probability) : '—'}</strong><small>Estimativa pós-teste</small></div>
     </div>
     <div class="chart">
       <h3>Probabilidade na simulação</h3>
@@ -224,8 +219,7 @@ function renderProbability(output, invalidLab) {
         <span class="bar" style="width:${prior * 100}%"></span>
         ${output ? `<span class="bar post" style="width:${output.probability * 100}%"></span>` : ''}
       </div>
-      <div class="axis" aria-hidden="true">${axis}</div>
-      <p class="subtle">${output ? `Faixa histórica <span class="band">${output.band === '< 31%' ? '&lt; 31%' : output.band}</span>. Os cortes de 31% e 90% são referências do estudo.` : 'As marcas de 31% e 90% são referências do estudo.'}</p>
+      <div class="learned-axis" aria-hidden="true"><span>0%</span><span>100%</span></div>
     </div>
     ${output
       ? renderTable('Razões de verossimilhança (LR)', modelLabels, output.factors,
